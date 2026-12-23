@@ -1,4 +1,4 @@
-# CMR Directory
+# Simple Local Directory
 
 Search a public directory by category and town.
 
@@ -8,7 +8,7 @@ Search a public directory by category and town.
 
 Directorio → Añadir. Asigna categoría y localidad. Inserta `[cmr_listings]` para buscar por ambas.
 
-Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/cmr-listing/`. No requiere compilación. Prueba primero en una web aislada.
+Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/simple-local-directory/`. No requiere compilación. Prueba primero en una web aislada.
 
 ## Usage and limitations
 
@@ -16,7 +16,7 @@ Add one entry per entity. Only publish public contact information. Filters can b
 
 ## Distribución
 
-La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **cmr-listing**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
+La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **simple-local-directory**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
 
 ## Verificación
 

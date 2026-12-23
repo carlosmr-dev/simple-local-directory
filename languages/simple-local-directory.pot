@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: cmr-listing 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+msgstr "Project-Id-Version: simple-local-directory 1.0.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
 
 msgid "All"
 msgstr ""

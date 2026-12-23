@@ -1,4 +1,4 @@
-=== CMR Directory ===
+=== Simple Local Directory ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: directory, listings, filters

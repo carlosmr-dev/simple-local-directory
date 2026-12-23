@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Directory
+ * Plugin Name: Simple Local Directory
  * Description: Search a public directory by category and town.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-listing
+ * Text Domain: simple-local-directory
  * Domain Path: /languages
  */
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-listing', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'simple-local-directory', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 const TYPE = 'cmr_listing';
@@ -27,29 +27,29 @@ const TOPIC = 'cmr_listing_topic';
 
 function schema() {
     return array(
-        'town' => array( __('Town', 'cmr-listing'), 'text' ),
-        'contact' => array( __('Contact', 'cmr-listing'), 'text' ),
-        'url' => array( __('Website', 'cmr-listing'), 'url' ),
+        'town' => array( __('Town', 'simple-local-directory'), 'text' ),
+        'contact' => array( __('Contact', 'simple-local-directory'), 'text' ),
+        'url' => array( __('Website', 'simple-local-directory'), 'url' ),
     );
 }
 
 function register_content() {
     register_post_type( TYPE, array(
-        'labels' => array( 'name' => __('Directory', 'cmr-listing'), 'singular_name' => __('Listing', 'cmr-listing'), 'add_new_item' => __('Listing', 'cmr-listing') ),
+        'labels' => array( 'name' => __('Directory', 'simple-local-directory'), 'singular_name' => __('Listing', 'simple-local-directory'), 'add_new_item' => __('Listing', 'simple-local-directory') ),
         'public' => true, 'show_ui' => true, 'show_in_rest' => true,
         'has_archive' => false, 'rewrite' => false,
         'menu_icon' => 'dashicons-location',
         'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
     ) );
     register_taxonomy( TOPIC, TYPE, array(
-        'label' => __('Categories', 'cmr-listing'), 'hierarchical' => true, 'show_admin_column' => true,
+        'label' => __('Categories', 'simple-local-directory'), 'hierarchical' => true, 'show_admin_column' => true,
         'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'rewrite' => false,
     ) );
 }
 add_action( 'init', __NAMESPACE__ . '\\register_content' );
 
 add_action( 'add_meta_boxes_cmr_listing', static function () {
-    add_meta_box( 'cmr-listing', __('Details', 'cmr-listing'), static function ( $post ) {
+    add_meta_box( 'cmr-listing', __('Details', 'simple-local-directory'), static function ( $post ) {
         wp_nonce_field( 'cmr_listing', 'cmr_listing_nonce' );
         foreach ( schema() as $key => list( $label, $kind ) ) {
             $value = get_post_meta( $post->ID, '_cmr_listing_' . $key, true );
@@ -132,19 +132,19 @@ add_shortcode( 'cmr_listings', static function ( $atts ) {
     }
     if ( ! $topic ) {
         $topic = sanitize_title( param( 'cmr_category' ) );
-        $html .= '<label>' . esc_html( __('Category', 'cmr-listing') ) . ' <select name="cmr_category"><option value="">' . esc_html( __('All', 'cmr-listing') ) . '</option>';
+        $html .= '<label>' . esc_html( __('Category', 'simple-local-directory') ) . ' <select name="cmr_category"><option value="">' . esc_html( __('All', 'simple-local-directory') ) . '</option>';
         foreach ( get_terms( array( 'taxonomy' => TOPIC ) ) as $term ) {
             $html .= '<option value="' . esc_attr( $term->slug ) . '"' . selected( $term->slug, $topic, false ) . '>' . esc_html( $term->name ) . '</option>';
         }
         $html .= '</select></label> ';
     }
-    $html .= '<label>' . esc_html( __('Town', 'cmr-listing') ) . ' <input name="cmr_town" value="' . esc_attr( $town ) . '"></label> <button>' . esc_html( __('Filter', 'cmr-listing') ) . '</button></form>';
+    $html .= '<label>' . esc_html( __('Town', 'simple-local-directory') ) . ' <input name="cmr_town" value="' . esc_attr( $town ) . '"></label> <button>' . esc_html( __('Filter', 'simple-local-directory') ) . '</button></form>';
     if ( '' !== $town ) $args['meta_query'] = array( array( 'key' => '_cmr_listing_town', 'value' => $town ) );
     if ( $topic ) $args['tax_query'] = array( array( 'taxonomy' => TOPIC, 'field' => 'slug', 'terms' => $topic ) );
 
     $list = new \WP_Query( $args );
 
-    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'cmr-listing') ) . '</p>';
+    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'simple-local-directory') ) . '</p>';
     foreach ( $list->posts as $item ) {
         $id = $item->ID;
         $title = esc_html( get_the_title( $id ) );
@@ -152,8 +152,8 @@ add_shortcode( 'cmr_listings', static function ( $atts ) {
             . '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . $title . '</a></h3>'
             . wpautop( esc_html( get_the_excerpt( $item ) ) ) . details( $id ) . '</article>';
     }
-    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_listing_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'cmr-listing') ) . '</a> ';
-    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_listing_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'cmr-listing') ) . '</a>';
+    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_listing_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'simple-local-directory') ) . '</a> ';
+    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_listing_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'simple-local-directory') ) . '</a>';
     $busy = false;
     return $html . '</section>';
 } );
