@@ -1,0 +1,41 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-listing 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "All"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Listing"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No results."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Town"
+msgstr ""
+
+msgid "Website"
+msgstr ""
